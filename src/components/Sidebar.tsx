@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, MessageCircle, X, Star, Crown } from 'lucide-react';
+ import { Plus, MessageCircle, X, Crown, Info } from 'lucide-react';
 import { Conversation } from '../types/chat';
 import { ContextMenu } from './ContextMenu';
 import { EditTitleModal } from './EditTitleModal';
@@ -91,13 +91,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     setShowProModal(false);
   };
 
-  const handleProButtonClick = () => {
-    if (isProMode) {
-      setShowLogoutConfirm(true);
-    } else {
-      setShowProModal(true);
-    }
-  };
+
 
   const handleLogoutConfirm = () => {
     deactivateProMode();
@@ -199,23 +193,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
           </div>
 
-          {/* PRO Mode Button - Bottom Right */}
+          {/* Info Button - Bottom Right */}
           <div className="p-4 flex justify-end">
             <button
-              onClick={handleProButtonClick}
+              onClick={() => window.open('https://privacy.dootinc.dpdns.org', '_blank')}
               className="
                 p-2 rounded-lg transition-colors duration-200 backdrop-blur-md
-                bg-[#ffcc00] hover:bg-[#ffcc00]/90
-                text-white flex items-center justify-center
+                bg-white hover:bg-gray-100
+                text-gray-900 flex items-center justify-center
               "
               style={{ outline: 'none', boxShadow: 'none' }}
-              title={isProMode ? "Exit PRO mode" : "Activate PRO mode"}
+              title="Privacy Policy and Terms"
             >
-              {isProMode ? (
-                <Crown className="w-5 h-5" />
-              ) : (
-                <Star className="w-5 h-5" />
-              )}
+              <Info className="w-5 h-5" />
             </button>
           </div>
         </div>
